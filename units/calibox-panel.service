@@ -1,0 +1,25 @@
+[Unit]
+Description=Web panel of calibox-core
+Documentation=https://github.com/jadrens/calibox-panel
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=@SETTINGS@
+
+[Service]
+Type=notify
+ExecStart=@PANEL@ -c @SETTINGS@
+Restart=on-failure
+RestartSec=3
+TimeoutStartSec=30
+# It installs cores, edits their configuration and controls their service, so it runs as root.
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=full
+ReadWritePaths=@DIR@ @CONFIG_DIR@ @SETTINGS_DIR@
+ProtectHome=read-only
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+/target
+/dist
+/worktree
+/.ai-data
+/.agent
+/.claude
+/AGENTS.md
+/CLAUDE.md
+/docs/private
+/web/node_modules
+/web/public
+/web/dist-demo
+/web/coverage
+__pycache__/
+.env
+.env.*

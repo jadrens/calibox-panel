@@ -1,0 +1,20 @@
+[Unit]
+Description=calibox-core
+Documentation=https://jadrens.github.io/calibox-core/en/docs/
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=@CORE@
+
+[Service]
+Type=notify
+ExecStartPre=@CORE@ --check -c @CONFIG@
+ExecStart=@CORE@ -c @CONFIG@
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=3
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE CAP_BPF CAP_PERFMON
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE CAP_BPF CAP_PERFMON
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=multi-user.target

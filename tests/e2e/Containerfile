@@ -1,0 +1,4 @@
+FROM docker.io/library/debian:trixie
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    systemd systemd-sysv dbus ca-certificates curl openssl python3 iproute2
+CMD ["/sbin/init"]

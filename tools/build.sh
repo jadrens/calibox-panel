@@ -18,7 +18,7 @@ name=calibox-panel-linux-$arch
 export "CC_${triple//-/_}=musl-gcc"
 CALIBOX_PANEL_UI=$PWD/web/public cargo build --release --locked --target "$triple"
 program=${CARGO_TARGET_DIR:-target}/$triple/release/calibox-panel
-if readelf -lW "$program" | grep -q INTERP; then echo "$program is not static" >&2; exit 1; fi
+if [[ $(readelf -lW "$program") == *INTERP* ]]; then echo "$program is not static" >&2; exit 1; fi
 
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT

@@ -94,7 +94,8 @@ jobs:
         run: |
           cp install.sh dist/
           cd dist
-          [ "$(ls | wc -l)" = 3 ]
+          files=(*)
+          [ ${#files[@]} = 3 ]
           sha256sum calibox-panel-linux-arm64.tar.gz calibox-panel-linux-x86_64.tar.gz install.sh > SHA256SUMS
           cat SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
